@@ -1,55 +1,117 @@
-a=float(input("Enter First Number: "))
-b=float(input("Enter Second Number: "))
+def add(a, b):
+    return a + b
 
-while True:
-    print("Select an Operation: ")
-    print("1. Addition: ")
-    print("2. Subtraction: ")
-    print("3. Multiplication: ")
-    print("4. Division: ")
-    print("5. Modululus/Remainder: ")
-    print("6. Power: ")
-    print("7. View Calculation History: ")
-    print("8. Exit: ")
+def subtract(a, b):
+    return a - b
 
-    choice=input("Enter choice (1-8): ").strip()
+def multiply(a, b):
+    return a * b
 
-    if choice == "1":
-        sum=a+b
-        print(sum)
+def divide(a, b):
+    if b == 0:
+        print("Cannot divide by zero!")
+        return None
+    return a / b
 
-    elif choice == "2":
-        diff=a-b
-        print(diff)
+def modulus(a, b):
+    if b == 0:
+        print("Cannot find remainder when dividing by zero!")
+        return None
+    return a % b
 
-    elif choice == "3":
-        mul=a*b
-        print(mul)
+def power(a, exp=2):
+    return a ** exp
 
-    elif choice == "4":
-        div=a/b
-        print(div)
+history = []
 
-    elif choice == "5":
-        mod=a%b
-        print(mod)
+def show_history():
+    print("\nYour Calculation History:")
 
-    elif choice == "6":
-        power=a**b
-        print(power)
-
-    elif choice == "7":
-        print("Calculation History:")
-        print(f"Addition: {a} + {b} = {sum}")
-        print(f"Subtraction: {a} - {b} = {diff}")
-        print(f"Multiplication: {a} * {b} = {mul}")
-        print(f"Division: {a} / {b} = {div}")
-        print(f"Modulus: {a} % {b} = {mod}")
-        print(f"Power: {a} ** {b} = {power}")
-
-    elif choice == "8":
-        print("Exiting program.")
-        break
-
+    if len(history) == 0:
+        print("No calculations done yet.")
     else:
-        print("Invalid Input. Please select a valid operation.")
+        for item in history:
+            print(item)
+
+def main():
+
+    print("Welcome to the Utility Calculator!")
+
+    try:
+        a = float(input("\nEnter the first number: "))
+        b = float(input("Enter the second number: "))
+    except ValueError:
+        print("Please enter valid numbers.")
+        return
+
+    while True:
+
+        print("\nWhat would you like to do?")
+        print("1. Addition")
+        print("2. Subtraction")
+        print("3. Multiplication")
+        print("4. Division")
+        print("5. Modulus")
+        print("6. Power")
+        print("7. View Calculation History")
+        print("8. Exit")
+
+        try:
+            choice = int(input("\nEnter your choice: "))
+
+            if choice == 1:
+                result = add(a, b)
+                record = f"{a} + {b} = {result}"
+
+            elif choice == 2:
+                result = subtract(a, b)
+                record = f"{a} - {b} = {result}"
+
+            elif choice == 3:
+                result = multiply(a, b)
+                record = f"{a} * {b} = {result}"
+
+            elif choice == 4:
+                result = divide(a, b)
+                if result is None:
+                    continue
+                record = f"{a} / {b} = {result}"
+
+            elif choice == 5:
+                result = modulus(a, b)
+                if result is None:
+                    continue
+                record = f"{a} % {b} = {result}"
+
+            elif choice == 6:
+                exp = input("Enter the exponent (press Enter for square): ")
+
+                if exp == "":
+                    result = power(a)
+                    record = f"{a} raised to 2 = {result}"
+                else:
+                    exp = float(exp)
+                    result = power(a, exp)
+                    record = f"{a} raised to {exp} = {result}"
+
+            elif choice == 7:
+                show_history()
+                continue
+
+            elif choice == 8:
+                print("\nThank you!")
+                break
+
+            else:
+                print("Invalid choice. Please select from 1 to 8.")
+                continue
+
+            print("\nResult:", result)
+
+            history.append(record)
+
+        except ValueError:
+            print("Please enter a valid choice.")
+
+if __name__ == "__main__":
+    main()

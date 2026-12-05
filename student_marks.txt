@@ -1,1 +1,5 @@
-Nishtha,85Manya,92Muskaan,78
+Aryan,75
+Riya,93
+Kirti,78
+Ashi,87
+Amit,76

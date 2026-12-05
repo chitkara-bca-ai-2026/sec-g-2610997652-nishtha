@@ -1,88 +1,94 @@
 import os
 
-FILENAME = "student_marks.txt"
+if not os.path.exists("student_marks.txt"):
+    file = open("student_marks.txt", "w")
+    file.write("Aryan,75\n")
+    file.write("Riya,93\n")
+    file.write("Kirti,78\n")
+    file.close()
 
 def store_student(filename, name, marks):
-    with open(filename, "a") as file:
-        file.write(name + "," + str(marks) + "\n")
+    file = open(filename, "a")
+    file.write(name + "," + str(marks) + "\n")
+    file.close()
 
-    print("Record for", name, "stored successfully!")
+    print("Record saved successfully!")
 
-def display_and_calculate_average(filename):
+def display_records(filename):
+    file = open(filename, "r")
+    students = []
+    marks = []
 
-    try:
-        with open(filename, "r") as file:
-            records = file.readlines()
+    for line in file:
+        data = line.strip().split(",")
 
-        total_marks = 0
-        students = []
+        if len(data) == 2:
+            name = data[0]
+            mark = int(data[1])
 
-        print("STUDENT MARKS LEDGER")
-        print("No.   Student Name       Marks Obtained")
-  
-        for line in records:
-            name, marks = line.strip().split(",")
-            marks = int(marks)
+            students.append(name)
+            marks.append(mark)
 
-            students.append((name, marks))
-            total_marks += marks
+    file.close()
 
-        for i, student in enumerate(students, start=1):
-            print(i, "", student[0], "", student[1])
+    if len(students) == 0:
+        print("No records found!")
+        return
 
-        total_students = len(students)
+    print("\nSTUDENT MARKS")
+    print("No.   Name       Marks")
 
-        if total_students > 0:
-            average = total_marks / total_students
+    for i in range(len(students)):
+        print(i + 1, "   ", students[i], "      ", marks[i])
 
-            print("Total Students:", total_students)
-            print("Total Marks:", total_marks)
-            print("Class Average: {:.2f}".format(average))
-        else:
-            print("No student records found.")
+    total = sum(marks)
+    average = total / len(marks)
 
-    except FileNotFoundError:
-        print("File not found!")
+    print("Total Students:", len(students))
+    print("Total Marks:", total)
+    print("Class Average: {:.2f}".format(average))
 
-filename = "student_marks.txt"
+def main():
 
-try:
-    with open(filename, "x") as file:
-        file.write("Aryan,84")
-        file.write("Rhea,92")
-        file.write("Janvi,77")
-except FileExistsError:
-    pass
+    filename = "student_marks.txt"
 
+    print("\nWelcome to Student Marks File Handling Tool!")
 
-while True:
-    print("STUDENT MARKS FILE HANDLING TOOL")
-    print("1. Display Records & Class Average")
-    print("2. Add & Store Student Marks")
-    print("3. Exit")
+    while True:
 
-    ch = input("\nEnter choice (1-3): ")
-
-    if ch == "1":
-        display_and_calculate_average(filename)
-
-    elif ch == "2":
-        name = input("Enter Student Name: ")
+        print("\n1. Add Student Marks")
+        print("2. Display Records and Class Average")
+        print("3. Exit")
 
         try:
-            marks = int(input("Enter Marks (0-100): "))
+            choice = int(input("\nEnter your choice: "))
 
-            if marks >= 0 and marks <= 100:
-                store_student(filename, name, marks)
+            if choice == 1:
+
+                name = input("Enter student name: ").strip()
+
+                if name == "":
+                    print("Name cannot be empty!")
+                    continue
+                marks = int(input("Enter marks (0-100): "))
+
+                if marks >= 0 and marks <= 100:
+                    store_student(filename, name, marks)
+                else:
+                    print("Please enter marks between 0 and 100.")
+
+            elif choice == 2:
+                display_records(filename)
+
+            elif choice == 3:
+                print("\nThank you. Goodbye!")
+                break
+
             else:
-                print("Please enter marks between 0 and 100.")
+                print("Invalid choice. Please enter a valid number.")
 
         except ValueError:
-            print("Please enter valid marks.")
+            print("Please enter a valid number.")
 
-    elif ch == "3":
-        print("Thank you for using Student Marks Tool. Goodbye!")
-        break
-
-    else:
-        print("Invalid choice! Please try again.")
+if __name__ == "__main__":
+    main()

@@ -47,7 +47,7 @@ def display_document(filename):
     print(str(count) + " | " + line.strip())
     count = count + 1
 
-print("     DOCUMENT STATISTICS ANALYZER     ")
+print("DOCUMENT STATISTICS ANALYZER")
 
 while True:
   print("\nSelect an operation:")
@@ -60,7 +60,7 @@ while True:
   if choice == "1":
     if os.path.exists(file_name):
       stats = get_document_statistics(file_name)
-      print("         DOCUMENT REPORT          ")
+      print("DOCUMENT REPORT")
       print("Target File: ", file_name)
       print("Total Lines: ", stats[0])
       print("Total Words: ", stats[1])
@@ -76,8 +76,8 @@ while True:
       print("File not found!")
 
   elif choice == "3":
-    print("Thank you for using Document Statistics Analyzer. Goodbye!")
+    print("Thank you. Goodbye!")
     break
 
   else:
-    print("Invalid choice! Try again.")
+    print("Invalid choice. Enter a valid number.")

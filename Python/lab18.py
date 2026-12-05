@@ -35,7 +35,7 @@ while True:
             print(f"[RESULT] Fibonacci series ({num_terms} terms): {fib_list}")
 
     elif choice == "3":
-        print("Thank you for using the Mathematics Learning Tool. Goodbye!")
+        print("Thank you. Goodbye!")
         break
 
     else:

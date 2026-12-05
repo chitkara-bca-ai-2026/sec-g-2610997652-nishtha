@@ -21,16 +21,17 @@ while True:
 
     if choice == "1":
         print("\nCurrent Library Catalog")
-        for title, author, cat in books:
-            print(f'"{title}" by {author} [{cat}]')
+        for title, author, year, cat in books:
+            print(f'"{title}" by {author} ({year}) [{cat}]')
             print(f"Total Books: {len(books)}")
 
     elif choice == "2":
         title = input("Enter book title: ")
         author = input("Enter author name: ")
+        year = input("Enter publication year: ")
         category = input("Enter category: ")
                 
-        new_book = (title, author, category)
+        new_book = (title, author, year, category)
         books.append(new_book)
         categories.add(category)
         print("Book added successfully!")
